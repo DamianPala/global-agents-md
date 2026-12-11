@@ -145,8 +145,8 @@ Decisions: name global-agents-md · licence MIT · history squash · maturity ex
 | B11 | PASS | installed unit holds the skill file, five references and the licence |
 | B12 | PASS | local paths and relative links resolve; the two commit ids in this record are earlier candidates kept in the history bundles; link checker not installed |
 | B13 | PASS | carried from 2e9cd10 |
-| B14 | DEFERRED after the owner's upload | fresh clone from the public URL after the forced push |
-| B15 | DEFERRED after the owner's upload | closes with the record commit after the tag |
+| B14 | PASS | fresh clone from the public URL under an empty home after the forced push: two commits, tag on the record commit, install lines work, README renders, links answer |
+| B15 | PASS | records closed; the working checkout stays the source of truth, the public repository receives what is pushed from it |
 | B16 | PASS | repository instructions name the layout, the repository's own test helper and five rules; no house tool or outside path |
 | K01 | PASS | carried from 2e9cd10 |
 | K02 | PASS | no denylist hit of any class inside the skill folder |
@@ -162,4 +162,4 @@ Decisions: name global-agents-md · licence MIT · history squash · maturity ex
 | L02 | N/A the skill bundles no script | carried from 2e9cd10 |
 | L21 | N/A the skill bundles no script | carried from 2e9cd10 |
 
-Next: forced push of `main` and of the moved tag `v0.1.0`, on the owner's word of 2026-12-11; B14 and B15 follow.
+Published again on 2026-12-11: on the owner's word the root was rebuilt with the restructured README, the tag `v0.1.0` moved to this section's record commit and both were force-pushed; the earlier history is kept in a bundle outside the repository. This section is closed by one record commit after the tag.
