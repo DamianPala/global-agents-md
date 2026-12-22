@@ -34,10 +34,10 @@ Written for Linux, macOS and WSL. For native Windows the wiring advice comes fro
 
 ## What it does
 
-- Restructures a long global file into a few short sections, with one verdict per line. Enforce means the rule goes to a hook, a permission rule or a setting, and the skill names which.
+- Restructures a long global file into a few short sections, with one verdict per line, and reports lines that conflict and commands or paths it cannot find. Enforce means the rule goes to a hook, a permission rule or a setting, and the skill names which.
 - Writes a new file from scratch after a short interview. Two answers are needed: how you want results reported, and which decisions the agent may take alone.
 - Decides whether a new rule belongs in the global file. First it asks what the agent actually did, then it writes the rule as one line in the right section.
-- Audits the file line by line without changing it, and names lines that conflict, also with a harness's own file that imports it.
+- Audits the file line by line without changing it, with the same report. Conflicts with a harness's own file that imports yours are part of it.
 - Checks that each harness loads the file, with a control prompt you run in a fresh session.
 
 It writes a draft first and changes your live file only after you say yes.
@@ -52,8 +52,8 @@ The skill is instructions only: it has no scripts and makes no network call. So 
 
 Without asking, your agent:
 
-- reads your instruction files and the harness folders in your home directory (`~/.claude`, `~/.codex`, `~/.gemini`, `~/.grok`)
-- checks whether the commands and paths your file names exist on this machine, without running or opening them
+- reads your instruction files, the files they import and the harness folders in your home directory (`~/.claude`, `~/.codex`, `~/.gemini`, `~/.grok`)
+- in a restructure or an audit, checks whether the commands and paths your file names exist on this machine; it runs none of them, and the check opens no file and connects to no other machine
 - writes a draft beside the source, and a second draft when you ask for a rules file that is read only for one kind of work
 - starts one subagent of your harness and gives it the draft text to shorten, so the text goes where the rest of your session goes
 

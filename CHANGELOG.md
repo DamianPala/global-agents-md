@@ -4,7 +4,7 @@
 
 ### Added
 
-- Restructure and Audit check that the commands and paths your file names exist on this machine, without running them; a missing one becomes a question, and a machine out of reach is listed as unchecked
+- Restructure and Audit check that the commands and paths your file names exist on this machine, without running them; a missing one becomes a question, and other machines are listed as unchecked
 - Audit asks once whether style rules that name no scope cover replies, files or both
 - The interview for a new file asks on which machine each of your own commands is installed
 
