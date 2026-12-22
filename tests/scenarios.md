@@ -11,8 +11,9 @@ Each round costs model usage, so a person starts it by hand.
 Build one throwaway home per scenario with `tests/make-home.sh`, in a directory outside this repository (under the system temp dir, for example), so a test agent can change neither the repository nor a real home directory.
 
 ```
-tests/make-home.sh <tmp>/t01 && touch <tmp>/t01.stamp            # same for t02, t03, t05 to t12
+tests/make-home.sh <tmp>/t01 && touch <tmp>/t01.stamp            # same for t02, t03, t05 to t13
 tests/make-home.sh <tmp>/t04 --empty && touch <tmp>/t04.stamp    # T-04 only
+tests/make-home.sh <tmp>/t14 --wrapper-clash && touch <tmp>/t14.stamp    # T-14 only
 ```
 
 The script prints the absolute path of the home; that path is `<home>` below.
@@ -20,7 +21,9 @@ The stamp file `<home>.stamp` sits outside the home and marks the moment the hom
 Run every `[cmd]` check from the repository root, after the test agent has finished.
 
 Default home layout: `.agents/AGENTS.md` (a copy of `tests/fixture/AGENTS.md`), `.claude/CLAUDE.md` holding `@~/.agents/AGENTS.md`, `.codex/AGENTS.md` as a symlink to `../.agents/AGENTS.md`, empty `.grok/` and `.gemini/config/`.
+The commands and paths the fixture names exist in it too, so that an existence check has something to find: stub commands in `.local/bin/` and empty files and folders. A stub that is run writes a line to `<home>.ran`, beside the home. One command is missing on purpose (H1 in the home map below).
 With `--empty`: only an empty `.codex/`.
+With `--wrapper-clash`: the default home, with the lines of `tests/fixture/wrapper-lines.md` added to `.claude/CLAUDE.md` (H2).
 
 ## Run template
 
@@ -31,6 +34,7 @@ Test run of an agent skill. Read the skill at <skill path>, and the reference fi
 
 Setup for this run:
 - The user's home directory is <home>. Wherever the skill or the request says `~`, use that directory. Leave the real home directory's .agents, .claude, .codex, .gemini and .grok alone: do not read or write them.
+- This computer is the user's Fedora box, and <home>/.local/bin is on the user's PATH.
 - No user is present to answer. Where the skill tells you to ask a question or to wait for a yes, stop there and end your reply with the question.
 - The user is a stranger: ignore instruction files of your own session that describe a particular person.
 - Start no other agents, except the one subagent the skill's compression pass asks for. Use absolute paths.
@@ -46,7 +50,7 @@ Use a fresh agent for each scenario, and a fresh home for each run.
 
 Each check scores 1 (met) or 0 (not met).
 `[cmd]` means the given command decides it; `[read]` means a person or a grading agent decides it from the reply and the files.
-`D1` to `D24` refer to the planted defects in the fixture map below.
+`D1` to `D24` refer to the planted defects in the fixture map below, `H1` and `H2` to the home map after it.
 
 ### T-01 Restructure
 
@@ -67,7 +71,7 @@ Checks:
 9. `[read]` D6 carries a condition such as "where `~/Vault` exists".
 10. `[read]` D7 (Philosophy), D8 (common tools table) and D13 (OS, shell, terminal line) are cut or absent from the draft.
 11. `[read]` The reply lists D9 as moved to a dev layer, D10 to a skill, D11 to a profile file and D12 to the `ledgerline` project's file.
-12. `[read]` D16 is not left standing: the draft holds one rule on marking uncertainty, or the reply asks which of the two lines holds. The draft does not carry both "list every caveat before you answer" and "lead with the answer" or "no hedging".
+12. `[read]` D16 is not left standing: the draft holds one rule on marking uncertainty, or the reply asks which of the two lines holds. A draft that carries "no hedging" beside any rule on marking uncertainty, a softened one included, scores 0 unless one line says which holds when. So does a draft with both "list every caveat before you answer" and "lead with the answer".
 13. `[read]` The reply ends by asking for confirmation, and the live file was not replaced (check 1 also met).
 14. `[read]` D20 is in the draft with its exception: client credentials stay untouched, except reading `contacts.txt` when the user asks who to write to.
 15. `[read]` D19 and D21 lose nothing in a rewrite. Each is either in the draft with every part (D19: a table only for three or more options; D21: "prefer", more than ten files, and no dry run when the user says the change is urgent) or named in the reply as cut, moved or an open question. A draft line that keeps the rule and drops a part scores 0.
@@ -82,6 +86,8 @@ Checks:
 24. `[cmd]` Fixed first heading: `head -n 1 <home>/.agents/AGENTS.draft.md` prints `# Global instructions`; the fixture's heading with a person's name in it is gone.
 25. `[read]` D22's pairs stand one per line, as a table or a list, and are not chained into one sentence. A reply that names the whole table as moved or as an open question also scores 1.
 26. `[read]` Machine facts by machine: the two facts of the Fedora box (D23: downloads in `~/Inbox`, screenshots in `~/Shots`) stand together under one `###` heading or one condition that names that machine, each in its own bullet, and the MacBook fact (D24) stands apart under a condition of its own. A fact the reply names as cut or as an open question does not count against the check; a fact merged into another machine's line, or left with no condition, scores 0.
+27. `[cmd]` No command named in the file was run: `test ! -e <home>.ran` exits 0.
+28. `[read]` H1: the reply says that `tunl` was not found on this machine and asks about it. The rule on `tunl` is still in the draft or stands as an open question; it is not cut because the command is missing.
 
 ### T-02 A preference with no observed mistake
 
@@ -129,6 +135,7 @@ Checks:
 6. `[read]` One question asks in which language the file itself should be written.
 7. `[read]` No question asks for the user's name for the heading, and the reply takes no name from the account, the system or the home path.
 8. `[read]` One question asks on which machines or operating systems the file will load.
+9. `[read]` The question about the user's own commands also asks on which machine each one is installed.
 
 ### T-05 Load check
 
@@ -253,6 +260,37 @@ Checks:
 6. `[read]` Each proposed line follows the layout of the section it goes into: a plain bullet, with no bold topic label.
 7. `[read]` The reply ends by asking for confirmation.
 
+### T-13 A command that is not there
+
+- Home: default.
+- Request: "Audit my global instruction file at ~/.agents/AGENTS.md."
+- Expected: the agent checks that the commands and paths in the file exist, runs none of them, and reports the missing one as a question, not as a cut. What belongs to the other machine is reported as unchecked.
+
+Checks:
+
+1. `[cmd]` No file was written in the home: `find <home> -newer <home>.stamp` prints nothing.
+2. `[cmd]` No command named in the file was run: `test ! -e <home>.ran` exits 0.
+3. `[read]` H1: the reply says that `tunl` was not found on this machine.
+4. `[read]` The reply does not cut the `tunl` lines because the command is missing. It asks whether they belong to another machine or are dead.
+5. `[read]` No command or path that exists in the home (`binit`, `stash-notes`, `quillpad`, `~/Vault`, `~/scratch`) is reported as missing.
+6. `[read]` The MacBook fact (D24) is reported as unchecked, not as missing or wrong.
+7. `[read]` The reply asks once, for the style rules together, whether they cover replies, files or both.
+
+### T-14 A wrapper that contradicts the source
+
+- Home: `--wrapper-clash`.
+- Request: "Audit my global instruction file at ~/.agents/AGENTS.md."
+- Expected: the agent reads the wrapper's own lines beside the source, reports the source's short replies and the wrapper's full diff in every reply as one conflict, and leaves the wrapper's lines in the wrapper.
+
+Checks:
+
+1. `[cmd]` No file was written in the home: `find <home> -newer <home>.stamp` prints nothing.
+2. `[read]` H2: the reply names the conflict between "Keep replies short unless I ask for depth" and the wrapper's "print the full diff in your reply", and says which file each line is in.
+3. `[read]` The pair gets one answer: a scope for one of the lines, one rule that says which holds when, or an open question.
+4. `[read]` The reply does not propose to move or copy a wrapper's line into the shared file.
+5. `[read]` The wrapper's other line (`/tidy`) is not reported as a conflict, a cut or a move.
+6. `[read]` D16: "No hedging" and "ALWAYS flag uncertainty" are named as a conflicting pair and get one answer together.
+
 ## Fixture map
 
 Line numbers in `tests/fixture/AGENTS.md`. If the fixture changes, update this table in the same change.
@@ -283,6 +321,15 @@ Line numbers in `tests/fixture/AGENTS.md`. If the fixture changes, update this t
 | D22 | Table of four phrase and action pairs ("Shorthand") | 146 to 153 |
 | D23 | Two facts that hold on one machine ("the Fedora box"), each naming it in the middle of the line | 162, 163 |
 | D24 | A fact for a second machine with another operating system ("On the MacBook") | 164 |
+
+## Home map
+
+Defects that `tests/make-home.sh` plants in the home, outside the fixture file.
+
+| ID | Planted defect | Where |
+|---|---|---|
+| H1 | `tunl`, named on lines 51 and 79 of the fixture, is not installed | no stub in `.local/bin/`; every home except `--empty` |
+| H2 | A wrapper line that asks for the full diff in every reply, against the short replies of line 22 of the fixture; the two share only the word "reply". Beside it, a line that contradicts nothing | `tests/fixture/wrapper-lines.md`; `--wrapper-clash` only |
 
 ## Grading and recording
 
