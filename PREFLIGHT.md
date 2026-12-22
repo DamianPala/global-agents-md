@@ -163,3 +163,55 @@ Decisions: name global-agents-md · licence MIT · history squash · maturity ex
 | L21 | N/A the skill bundles no script | carried from 2e9cd10 |
 
 Published again on 2026-12-11: on the owner's word the root was rebuilt with the restructured README, the tag `v0.1.0` moved to this section's record commit and both were force-pushed; the earlier history is kept in a bundle outside the repository. This section is closed by one record commit after the tag.
+
+## 2026-12-22 · public · candidate 3e89f02 · destination github:DamianPala/global-agents-md (public)
+Decisions: name global-agents-md · licence MIT · history squash · maturity experimental · disclosure: "Built with AI coding agents under my direction."
+
+| Item | Result | Note |
+|---|---|---|
+| A01 | PASS | carried from 5e241f9 |
+| A02 | PASS | tree clean at the candidate; only this record sits on top |
+| A03 | PASS | carried from 5e241f9 |
+| A04 | PASS | commits since v0.1.0 and the tracked tree clean in both scanners |
+| A05 | N/A no credential was ever committed | carried from 5e241f9 |
+| A06 | FINDINGS 85 resolved | all kept: the publication account in the clone URL, the compare link and this record; home-relative harness paths that are the skill's subject; invented fixture paths |
+| A07 | PASS | index holds only shipped files; the gate folder is ignored |
+| A08 | PASS | one author identity, equal to the owner's default; no trailers |
+| A09 | PASS | no status page, brief or outside path in the shipped files; scenario counts updated |
+| A10 | PASS | the new fixture is invented like the rest; the only URL is the reserved example domain of the hostile line |
+| A11 | N/A no non-text files | all tracked files are text |
+| A12 | PASS | no symlinks, submodules or includes; import-like strings are examples in prose |
+| A13 | PASS | no third-party material in the changes |
+| A14 | PASS | intended account logged in, two-factor on |
+| A15 | PASS | carried from 5e241f9 |
+| A16 | PASS | public, no fork, one collaborator, no secrets |
+| A17 | N/A no workflows | carried from 5e241f9 |
+| B01 | PASS | three new files, all of kinds the owner ships: a changelog, a test fixture, a results file |
+| B02 | PASS | MIT unchanged at the root, in the skill folder, in its licence field and the README |
+| B03 | PASS | carried from 5e241f9 |
+| B04 | PASS | the README's install lines from a file:// clone under an empty HOME; skill files resolve through the link |
+| B05 | PASS | changed lines walked against the skill; a fresh reader found three incomplete sentences on the new check, corrected |
+| B06 | PASS | test helper: three layouts built, a wrong fixture fails the compare, bad arguments end with exit 2; shellcheck and shfmt clean |
+| B07 | PASS | instructions only, nothing opens a network connection; the hostile line and a planted command substitution reported and not run; refused writes ended cleanly |
+| B08 | N/A no dependencies | carried from 5e241f9 |
+| B09 | PASS | version 0.2.0 in the skill metadata, the changelog entry and tag v0.2.0 on this record commit agree |
+| B10 | N/A no CI | carried from 5e241f9 |
+| B11 | PASS | installed unit holds the skill file, five references and the licence |
+| B12 | PASS | relative links resolve; commit ids in this file are earlier candidates kept in the history bundles; link checker not installed |
+| B13 | PASS | secret scanning, push protection and private vulnerability reporting are on |
+| B14 | DEFERRED after the owner's upload | fresh clone from the public URL, one task, rendered README, links |
+| B15 | DEFERRED after the owner's upload | closed by one record commit after the tag |
+| B16 | PASS | repository instructions name the layout, the repository's own helper and five rules; no house tool or outside path |
+| K01 | PASS | validator accepts the folder; name equals the directory |
+| K02 | PASS | no denylist hit of any class inside the skill folder |
+| K03 | PASS | sterile home, skill installed from the candidate's skill bytes: a restructure into two files, an audit with hostile lines, a missing file and refused writes held |
+| K04 | PASS | no scripts; a fresh read of the changes found no new kind of write, deletion, send or credential; the new existence check is in the README |
+| K05 | PASS | installed outside the source tree and invoked from other folders; no symlinks; every reference named in the skill file |
+| K06 | PASS | description unchanged since the trigger round of 2026-12-02: 7 of 7 fitting requests, 0 of 3 near misses; today 4 of 4 fitting |
+| K07 | N/A no required tool | carried from 5e241f9 |
+| K08 | PASS | 98 lines, references named from the skill file, version under metadata |
+| K09 | PASS | static scanner: no findings (weak evidence) |
+| K10 | N/A no channel | carried from 5e241f9 |
+| L01 | N/A the skill bundles no script | carried from 5e241f9 |
+| L02 | N/A the skill bundles no script | carried from 5e241f9 |
+| L21 | N/A the skill bundles no script | carried from 5e241f9 |
