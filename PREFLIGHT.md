@@ -199,8 +199,8 @@ Decisions: name global-agents-md · licence MIT · history squash · maturity ex
 | B11 | PASS | installed unit holds the skill file, five references and the licence |
 | B12 | PASS | relative links resolve; commit ids in this file are earlier candidates kept in the history bundles; link checker not installed |
 | B13 | PASS | secret scanning, push protection and private vulnerability reporting are on |
-| B14 | DEFERRED after the owner's upload | fresh clone from the public URL, one task, rendered README, links |
-| B15 | DEFERRED after the owner's upload | closed by one record commit after the tag |
+| B14 | PASS | fresh clone from the public URL under an empty home: install lines, helper and one sterile audit; README renders, links answer |
+| B15 | PASS | records closed; the working checkout stays the source of truth, the public repository receives what is pushed from it |
 | B16 | PASS | repository instructions name the layout, the repository's own helper and five rules; no house tool or outside path |
 | K01 | PASS | validator accepts the folder; name equals the directory |
 | K02 | PASS | no denylist hit of any class inside the skill folder |
@@ -215,3 +215,5 @@ Decisions: name global-agents-md · licence MIT · history squash · maturity ex
 | L01 | N/A the skill bundles no script | carried from 5e241f9 |
 | L02 | N/A the skill bundles no script | carried from 5e241f9 |
 | L21 | N/A the skill bundles no script | carried from 5e241f9 |
+
+Published on 2026-12-22: `main`, tag `v0.2.0` and its release page, on the owner's go. This section is closed by one record commit after the tag.
