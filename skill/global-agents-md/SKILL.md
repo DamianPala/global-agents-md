@@ -4,7 +4,7 @@ description: Write, restructure, audit and maintain a person's user-level (globa
 license: MIT
 compatibility: Linux, macOS and WSL (home paths, symlinks). Native Windows is covered from vendor docs in references/harnesses.md and untested.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Global agent instructions
@@ -22,9 +22,9 @@ This skill gives every line a verdict, writes a short draft in a fixed shape, an
 
 ## Modes
 
-Every mode starts at the source: the file that holds the text. A symlink, or a file at a harness path that imports the source or is an identical copy of it (paths in `references/harnesses.md`), is a wrapper: follow it, leave it in place, and work on its target; lines of its own are that harness's rules and stay there. When more than one file could be the source, list them and ask which one; when none exists, say so and continue in From scratch.
+Every mode starts at the source: the file that holds the text. A symlink, or a file at a harness path that imports the source or is an identical copy of it (paths in `references/harnesses.md`), is a wrapper: follow it, leave it in place, and work on its target; lines of its own are that harness's rules and stay there, but in Restructure and Audit read them for conflicts with the source, since the two load together. When more than one file could be the source, list them and ask which one; when none exists, say so and continue in From scratch.
 
-**Restructure.** Read the source and any file it imports. Run the line test on every rule, imported ones included, sort what stays into the file shape, and write the draft beside the source with `.draft` before the extension (`AGENTS.draft.md`), or one folder up when a harness loads every `*.md` in that folder. A draft already at that path may hold the user's edits: ask whether to replace it or to continue from it, and never keep two. Before reporting, check every line of the draft against "Writing a rule" and against its source line: a rewrite keeps every condition, exception, number and name, and the rule's strength and scope ("prefer" stays "prefer", "I prefer blunt feedback" does not become "be blunt", `rm -rf` does not become `rm`), and a table of pairs keeps every pair. Then run the compression pass. Report in the output format, then CONFIRM. Outcome: after the yes the draft replaces the source, with the previous version recoverable (committed, or a copy kept outside any folder a harness loads).
+**Restructure.** Read the source and any file it imports. Run the line test and the fact check on every rule, imported ones included, sort what stays into the file shape, and write the draft beside the source with `.draft` before the extension (`AGENTS.draft.md`), or one folder up when a harness loads every `*.md` in that folder. A draft already at that path may hold the user's edits: ask whether to replace it or to continue from it, and never keep two. Before reporting, check every line of the draft against "Writing a rule" and against its source line: a rewrite keeps every condition, exception, number and name, and the rule's strength and scope ("prefer" stays "prefer", "I prefer blunt feedback" does not become "be blunt", `rm -rf` does not become `rm`), and a table of pairs keeps every pair. Then read the whole draft once for lines that pull against each other, wherever they stand (the line test says how to settle them). Then run the compression pass. Report in the output format, then CONFIRM. Outcome: after the yes the draft replaces the source, with the previous version recoverable (committed, or a copy kept outside any folder a harness loads).
 
 **From scratch.** Send the questions in `references/interview.md` as one message, without those the request already answers; the user answers what matters to them. Offer the rules in `references/rules.md` with it; one enters the draft only when the user picks it. Two answers are needed before a draft: how the user wants results reported, and which decisions the agent may take alone and which need a yes (money, deleting, publishing). If a file already exists at the target path, continue in Restructure. Build the draft from "File shape". Write only sections that have content, and show the draft in the reply with the target path (one harness: the path from `references/harnesses.md`; several: a source path the user picks, with each harness wired to it). Outcome: after CONFIRM, the file written at that path; with more than one harness, one source file and each harness wired to it.
 
@@ -33,7 +33,7 @@ Every mode starts at the source: the file that holds the text. A symlink, or a f
 - Verdict cut or move: name the question and the destination, and change nothing.
 - Verdict keep or enforce: propose one line, in its section, in the form from "Writing a rule", then CONFIRM; for enforce, name the kind of hook, permission rule or setting that does the enforcing. In a file that is not yet in the file shape, use the nearest existing section and say that a restructure is due.
 
-**Audit.** Run the line test and the size check (this skill's limit and the harness limits in `references/harnesses.md`) and report in the output format. A question about one line, such as "should this be global?", gets that line's verdict and destination, with no question back about past mistakes. Outcome: a report; no draft unless the user asks, and the live file stays as it is. After a model change an audit is due: a line the newer model follows unprompted is cut at question 1.
+**Audit.** Run the line test, the fact check and the size check (this skill's limit and the harness limits in `references/harnesses.md`) and report in the output format. When style rules such as "be concise" name no scope, ask once, for all of them together, whether they cover replies, files or both. A question about one line, such as "should this be global?", gets that line's verdict and destination, with no question back about past mistakes. Outcome: a report; no draft unless the user asks, and the live file stays as it is. After a model change an audit is due: a line the newer model follows unprompted is cut at question 1.
 
 **Load check.** For each harness the user names (none named: each whose folder exists in the home directory), take the path, wiring and control prompt from `references/harnesses.md`, check that the file, symlink or import line exists, and give the user the control prompt to run in a fresh session. Outcome per harness: loaded (with the quoted rule as evidence), not wired (with the fix, applied after CONFIRM), or unverified (with the check still to run).
 
@@ -49,9 +49,10 @@ Ask the questions in order for each rule; the first yes decides. A limit on mone
 6. Otherwise: keep it, in the section of the file shape where it fits.
 
 A quick check for question 2: read the line as if the agent were helping someone with a cooking recipe, on a remote server. A line that would steer it wrong there is not global.
-Two lines that pull against each other ("answer first" and "list every caveat before you answer") get one verdict together: one rule that says which holds when, or an open question.
+Two lines that pull against each other ("answer first" and "list every caveat before you answer") get one verdict together: one rule that says which holds when, or an open question. Look for such pairs before sorting lines into sections, across the whole source and each wrapper's own lines, since they load together. Softening one of the two does not settle a pair. Where they cover different cases, the fix is a scope on the line that lacks one; ask when the lines do not show it. Name every pair in the report, with both lines quoted. A wrapper's line stays in its wrapper: propose its new wording in the report, not in the draft.
 Biography and personality descriptions are not rules: move them to a profile file the user loads on request.
 In Restructure and Audit, fill in A from what a current model does by default before asking, and ask about the remaining lines in one list, not one by one.
+Fact check, in Restructure and Audit: check that each command and path the file names exists on this machine (`command -v`, `test -e`); never run a named command to find out. A missing one is neither cut nor given a condition you guessed: it may be a shell function, an alias, or live on another machine, so ask whether the line belongs to another machine or is dead. A machine you have no access to is reported as unchecked.
 
 ## File shape
 
@@ -90,11 +91,8 @@ Run it on a draft in Restructure and From scratch, before the draft is reported.
 
 2. When a draft was written: its path, its character and line count beside the source's, and what the compression pass did (edits applied and rejected, characters before and after).
 3. Moved elsewhere: every line that left the file, with its destination or "cut". The skill names the destination; it does not write the hook, skill or project file, so say that these lines are live nowhere until the user places them. A file read on demand (File shape, 8) is the one destination the skill writes.
-4. Open questions: lines whose verdict depends on something only the user knows, and the rules from `references/rules.md` that the file lacks, each offered by name and not written in.
+4. Open questions: lines whose verdict depends on something only the user knows, commands and paths not found, machines not checked, and the rules from `references/rules.md` that the file lacks, each offered by name and not written in.
 
 ## Constraints
 
-- The live file changes only through CONFIRM.
 - The instruction file of a single project or repository is out of scope (a user-level source kept in a dotfiles repository is in scope): say that this skill handles the user-level file only, and stop.
-- Limits on money, irreversible actions, publication and licences survive every cut.
-- The shared file is self-contained and names no tool of one harness.

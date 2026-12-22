@@ -4,7 +4,7 @@ An agent skill that writes and maintains your user-level agent instruction file:
 
 Every line in that file is paid for in every session and acted on everywhere, even where it does not fit. The skill gives each line a verdict (keep, rewrite, move, cut or enforce) and leaves a short file that holds only what changes how the agent behaves.
 
-Experimental, version 0.1.0.
+Experimental, version 0.2.0.
 
 The same request to clean up the same 148-line global file, on the same model:
 
@@ -37,7 +37,7 @@ Written for Linux, macOS and WSL. For native Windows the wiring advice comes fro
 - Restructures a long global file into a few short sections, with one verdict per line. Enforce means the rule goes to a hook, a permission rule or a setting, and the skill names which.
 - Writes a new file from scratch after a short interview. Two answers are needed: how you want results reported, and which decisions the agent may take alone.
 - Decides whether a new rule belongs in the global file. First it asks what the agent actually did, then it writes the rule as one line in the right section.
-- Audits the file line by line without changing it.
+- Audits the file line by line without changing it, and names lines that conflict, also with a harness's own file that imports it.
 - Checks that each harness loads the file, with a control prompt you run in a fresh session.
 
 It writes a draft first and changes your live file only after you say yes.
@@ -53,6 +53,7 @@ The skill is instructions only: it has no scripts and makes no network call. So 
 Without asking, your agent:
 
 - reads your instruction files and the harness folders in your home directory (`~/.claude`, `~/.codex`, `~/.gemini`, `~/.grok`)
+- checks whether the commands and paths your file names exist on this machine, without running or opening them
 - writes a draft beside the source, and a second draft when you ask for a rules file that is read only for one kind of work
 - starts one subagent of your harness and gives it the draft text to shorten, so the text goes where the rest of your session goes
 
@@ -76,7 +77,7 @@ It writes nothing into harness settings.
 - [Example finished file](skill/global-agents-md/references/example.md): one complete global file with invented rules.
 - [Harness paths, limits and wiring](skill/global-agents-md/references/harnesses.md): where each of four harnesses reads the file, its import syntax and size limit, and the load check. Each fact carries the date it was checked, and harnesses change these between releases.
 - [Rules worth offering](skill/global-agents-md/references/rules.md): thirteen optional rules, each with the mistake it prevents and how well it is backed.
-- [Test scenarios](tests/scenarios.md) and [results for 0.1.0](tests/results/0.1.0.md): twelve behaviour scenarios, the no-skill baseline, and every recorded round with the harness and model that ran it.
+- [Test scenarios](tests/scenarios.md) and results for [0.2.0](tests/results/0.2.0.md) and [0.1.0](tests/results/0.1.0.md): fourteen behaviour scenarios, the no-skill baseline, and every recorded round with the harness and model that ran it.
 
 ## Contributing
 
