@@ -17,7 +17,7 @@ Preserve:
 - a list under a label (pairs such as "this tool, not that one", tools grouped in sub-bullets): it stays a list and is not folded into one sentence
 - the language and register of each passage
 
-Use only actions and alternatives that the draft states. Add no rule and move no line to another section. Keep whole sentences: a line cut down to keywords is followed less reliably.
+Use only actions and alternatives that the draft states. Add no rule and move no line to another section. Keep whole sentences: a line cut down to keywords can lose its meaning.
 
 Answer in this form and add nothing else:
 

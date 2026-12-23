@@ -1,6 +1,6 @@
 # Global instructions
 
-A project's instruction file adds to these instructions and wins where it is more specific.
+A project's instruction file adds to these instructions and takes precedence where they conflict.
 
 ## Talking to me
 
@@ -30,6 +30,6 @@ A project's instruction file adds to these instructions and wins where it is mor
 - **Editor**: Open a file for me with `zed <file>`.
 - **Printing**: Print with `lp -d office <file>`; the default printer is switched off.
 
-## When writing code
+## Coding and reviews
 
 - **Scope**: Change only the files the task names; list anything else you would fix in your report.

@@ -4,7 +4,7 @@ Rules that change how current agents behave and that hold in any project. Offer 
 
 A rule here is still subject to the line test: once models do it unprompted, it is cut at question 1. That verdict is a judgement, and the user can test it by leaving the rule out for a while.
 
-The wording is already as short as it gets without losing a condition, so copy it whole. The names here are for the menu; in the file a rule takes a topic label as "Writing a rule" says. Support labels: **measured** (a study: Xu and Wu, arXiv 2610.30571), **vendor** (model vendors' prompting advice), **practice** (used by the skill's author or proposed in review, no measurement).
+The wording is already short, so copy it whole. The names here are for the menu; in the file a rule takes a topic label as "Writing a rule" says. Support labels: **measured** (a study: Xu and Wu, arXiv 2610.30571), **vendor** (model vendors' prompting advice), **practice** (used by the skill's author or proposed in review, no measurement).
 
 ## Talking to me
 

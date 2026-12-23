@@ -7,13 +7,13 @@ Paths, import syntax and limits change between releases. Check the harness's cur
 | Harness | User-level file | Import inside an instruction file | Size limit | Checked |
 |---|---|---|---|---|
 | Claude Code | `~/.claude/CLAUDE.md` | yes, `@path`, nested up to 4 levels | vendor advice: under 200 lines | 2026-11-30 |
-| Codex CLI | `~/.codex/AGENTS.md`; `~/.codex/AGENTS.override.md` replaces it when present | no: an `@file` line stays plain text (live probe) | 32 KiB for the whole chain of instruction files | 2026-11-30 |
+| Codex CLI | `~/.codex/AGENTS.md`; a non-empty `~/.codex/AGENTS.override.md` replaces it. `CODEX_HOME` moves the folder | no: an `@file` line stays plain text (live probe) | none found for this file; the 32 KiB budget (`project_doc_max_bytes`) covers project files only (source code of 0.179.0) | 2026-12-22 |
 | Antigravity CLI (`agy`) | `~/.gemini/config/AGENTS.md`, also `~/.gemini/AGENTS.md` | own syntax `@[label](path)`; a `@path` line stays plain text | 24 000 bytes per file; 20 000 tokens for all always-on rules | 2026-11-30 |
 | Grok Build | `~/.grok/AGENTS.md`, and every top-level `*.md` in `~/.grok/rules/`; with Claude compatibility on (the default) also `~/.claude/CLAUDE.md` and `~/.claude/rules/*.md` | no | bundled README: 10 000 characters per file, then truncated; user guide: no cap for project files, nothing stated for home files | 2026-12-01 |
 
 No harness in this table reads a neutral shared path such as `~/.agents/AGENTS.md` by itself (checked 2026-11-30).
 
-Sources: the Claude Code and Codex CLI rows come from vendor docs, except the Codex import result, which is a live probe. The Antigravity CLI row was reported by the agent from its bundled docs, and the symlink was seen loading. The Grok Build row comes from the docs installed with version 1.0.97.
+Sources: the Claude Code and Codex CLI rows come from vendor docs, except the Codex import result, which is a live probe from 2026-11-30, and the Codex size limit, which was read in `agents_md.rs` and `agents_md_manager.rs`: the docs describe one combined limit. The Antigravity CLI row was reported by the agent from its bundled docs, and the symlink was seen loading. The Grok Build row comes from the docs installed with version 1.0.97.
 
 ## Wiring one shared source file
 
@@ -22,7 +22,7 @@ Keep the source file in a folder under version control, for example `~/dotfiles/
 A regular file with content already at a harness path is a second source: ask before replacing it with a link.
 
 1. Claude Code: a symlink from `~/.claude/CLAUDE.md` to the source, or a one-line `~/.claude/CLAUDE.md` that holds `@` followed by the source path.
-2. Codex CLI: a symlink from `~/.codex/AGENTS.md` to the source, since it has no import. Check that no `AGENTS.override.md` sits beside it.
+2. Codex CLI: a symlink from `~/.codex/AGENTS.md` to the source, since it has no import. Check that no non-empty `AGENTS.override.md` sits beside it.
 3. Antigravity CLI: a symlink from `~/.gemini/config/AGENTS.md` to the source (seen working). A one-line file that holds `@[global](<source path>)` should do the same by the documented include syntax, but that was not tested.
 4. Grok Build: one symlink to the source, at `~/.grok/AGENTS.md` or as one file in `~/.grok/rules/`, not both. While Claude compatibility is on, Grok also reads `~/.claude/CLAUDE.md`: by its docs a symlink there already loads the source, so a Grok link would load it twice, while a one-line `@` import there gives Grok only that line, since Grok has no import syntax.
 
