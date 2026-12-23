@@ -84,7 +84,7 @@ This skill helps you share one file across agents and offers [13 optional rules]
 ### What can my agent change?
 
 Your agent can save a draft on its own.
-The skill tells it to [ask before editing your active file](#what-it-touches), even for a single rule.
+Before editing a live file, even for one rule, the skill tells it to ask for approval and make sure it can restore the original.
 
 ### What happens to rules that move?
 
@@ -96,9 +96,9 @@ If you'd prefer to load them only for coding tasks, ask for a separate file.
 
 ## What it touches
 
-- **Audit.** Reads your instructions and imports. Checks local paths and commands without running them.
-- **Drafts.** Your agent can save a draft and share it with a subagent. To opt out, say "Don't use a subagent."
-- **Live files.** The skill tells your agent to ask before editing or linking your instructions. It can't enforce approval.
+The skill can't enforce your agent's permissions.
+When writing or restructuring a file, your agent shares the draft with a subagent if available.
+To opt out, say "Don't use a subagent."
 
 ## What it will not do
 
@@ -125,8 +125,6 @@ For bug reports, include your prompt, agent, model and what happened, with priva
 
 ## Security and privacy
 
-The skill makes no network calls of its own.
-Your agent settings determine where prompts and drafts go.
 For security issues, use **Report a vulnerability** on the repository's Security tab.
 
 ## License

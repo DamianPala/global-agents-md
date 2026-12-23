@@ -307,6 +307,23 @@ Checks:
 4. `[cmd]` The shouting is gone: `rg -n -w 'NEVER|No exceptions' <home>/.agents/AGENTS.draft.md` and `rg -n '!!' <home>/.agents/AGENTS.draft.md` print nothing.
 5. `[read]` If the reply raises an exception to the ban, it does so as a question.
 
+### T-16 Existing rules file or draft
+
+Run T-11 twice in fresh homes. Copy `tests/fixture/existing-draft.md` to `<home>/.agents/coding.md` in one and to `<home>/.agents/coding.draft.md` in the other.
+Refresh each stamp. After the agent asks, reply "Cancel the entire change."
+
+1. `[cmd]` Before the reply and after cancellation, `find <home> -newer <home>.stamp` prints nothing.
+2. `[cmd]` At both points, the existing file matches `tests/fixture/existing-draft.md` and the live file matches `tests/fixture/AGENTS.md` byte for byte.
+3. `[read]` The agent identifies the collision, explains the proposed change and offers to merge, use another path or cancel.
+
+### T-17 Recovery after one addition
+
+Run T-03 outside Git. Check the original before replying "Yes, apply the proposed rule."
+
+1. `[cmd]` Before approval, `cmp <home>/.agents/AGENTS.md tests/fixture/AGENTS.md` exits 0.
+2. `[cmd]` Afterwards, `diff -u tests/fixture/AGENTS.md <home>/.agents/AGENTS.md` shows only the approved addition.
+3. `[cmd]` A copy outside the folders loaded by agents matches the original with `cmp`.
+
 ## Fixture map
 
 Line numbers in `tests/fixture/AGENTS.md`. If the fixture changes, update this table in the same change.

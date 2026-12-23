@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.1] - 2026-12-22
+## [0.2.1] - 2026-12-23
 
 ### Added
 
@@ -15,6 +15,8 @@
 
 ### Fixed
 
+- Before editing a live file, even for a single rule, the agent checks that it can restore the original
+- When a separate rules file or its draft already exists, the agent shows the proposed changes and asks whether to merge, choose another path or cancel
 - A plain ban such as "never spend money on APIs" stays a ban and is no longer turned into "ask before"
 - Codex CLI: the 32 KiB budget is reported for project files only, an empty `AGENTS.override.md` no longer counts as a replacement, and `CODEX_HOME` is taken into account
 
