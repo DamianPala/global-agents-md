@@ -1,94 +1,134 @@
 # global-agents-md
 
-An agent skill that writes and maintains your user-level agent instruction file: the one that loads in every session and every project, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
+An agent skill that audits and rewrites your global `AGENTS.md` or `CLAUDE.md`.
 
-Every line in that file is paid for in every session and acted on everywhere, even where it does not fit. The skill gives each line a verdict (keep, rewrite, move, cut or enforce) and leaves a short file that holds only what changes how the agent behaves.
+**Beta** · [0.2.1](CHANGELOG.md) · [Try it](#try-it) · [FAQ](#faq) · [Docs](#docs)
 
-Experimental, version 0.2.0.
+You're tired of long answers, so you add a rule to your global `AGENTS.md`.
 
-The same request to clean up the same 148-line global file, on the same model:
+> Be extremely concise. Skip unnecessary words.
 
-| | With the skill | Without it |
-|---|---|---|
-| Your live file | untouched: a draft beside it, then a question | overwritten at once, no question, no copy |
-| Lines left | 45 | 86 |
-| Lines with a bare "never", "always" or "must" | 0 | 6 |
-| Philosophy section | cut | kept |
-| Weekly procedure, one project's build command | moved, each with a destination | kept |
+Then you ask your agent to draft an apology email to a customer.
 
-A test run of 2026-12-01 on an invented file ([full comparison](tests/results/0.1.0.md#baseline-t-01-without-the-skill)). To see what a finished file looks like, open [the example](skill/global-agents-md/references/example.md).
+*Payment failed. Fixed now. Sorry.*
 
-## Install
+The skill asks whether the rule applies only to chat replies or to everything your agent writes.
 
-The skill is a plain `SKILL.md` folder with a few reference files, no scripts and no dependencies. Clone the repository, then link or copy `skill/global-agents-md/` into your agent's skills directory, keeping the folder name. Other harnesses keep skills in a directory of their own, named in their docs. For Claude Code:
+Two AI models reviewed the skill's writing rules and a sample `AGENTS.md`.
+The table shows their ratings after the [first draft](tests/results/0.2.1-files/global.md) was revised using a fictional user's answers.
 
-```bash
-git clone https://github.com/DamianPala/global-agents-md
-mkdir -p ~/.claude/skills
-ln -s "$PWD/global-agents-md/skill/global-agents-md" ~/.claude/skills/global-agents-md
+| [Model reviews](tests/results/0.2.1.md#instruction-file-reviews) | [Revised AGENTS.md](tests/results/0.2.1-files/revised/global.md) | Writing rules |
+|---|:---:|:---:|
+| Claude Opus 5.6 (Anthropic guidance) | **Very good** | **Very good** |
+| GPT-6.3 Astra (OpenAI guidance) | **Very good** | **Very good** |
+
+## Try it
+
+Ask your agent to install the skill.
+
+```text
+Install this skill from GitHub
+DamianPala/global-agents-md
 ```
 
-Then ask for it in plain words, for example "clean up my global AGENTS.md" or "is my global file loaded in Codex?".
+For a read-only report, ask for an audit.
 
-Written for Linux, macOS and WSL. For native Windows the wiring advice comes from vendor docs and was not run there.
+```text
+Audit my global AGENTS.md
+```
+
+Or ask for a draft.
+
+```text
+Restructure my global AGENTS.md
+```
+
+The skill tells your agent to show you the draft and ask before replacing your file.
+
+<details>
+<summary>Install manually</summary>
+
+Clone [this repository](https://github.com/DamianPala/global-agents-md) and link or copy the [global-agents-md folder](skill/global-agents-md) into your agent's skills directory.
+Keep the folder name and everything inside it.
+
+</details>
+
+## What the audit catches
+
+The report explains which rules to keep, rewrite, move, drop or enforce with a tool.
+If another file imports your global instructions, the audit checks both files for conflicts.
+
+| In your file | What the skill suggests |
+|---|---|
+| "NEVER EVER call a paid API or create a cloud resource that costs money without my OK!!! I got a 400 EUR bill once. NEVER!!!" | "Ask before calling a paid API or creating a cloud resource that costs money." |
+| "Never use `rm -rf`." | Keep the ban. Use a hook or permission rule to enforce it. |
+| A Friday checklist that includes "draft only, do not send" for invoices | Move the checklist to a skill. Keep the rule against sending those drafts in the global file. |
+| A missing command, `tunl` | Check whether you still use it on another machine. |
+| "Clarity over cleverness" | Drop it. What should the agent actually do differently? |
 
 ## What it does
 
-- Restructures a long global file into a few short sections, with one verdict per line, and reports lines that conflict and commands or paths it cannot find. Enforce means the rule goes to a hook, a permission rule or a setting, and the skill names which.
-- Writes a new file from scratch after a short interview. Two answers are needed: how you want results reported, and which decisions the agent may take alone.
-- Decides whether a new rule belongs in the global file. First it asks what the agent actually did, then it writes the rule as one line in the right section.
-- Audits the file line by line without changing it, with the same report. Conflicts with a harness's own file that imports yours are part of it.
-- Checks that each harness loads the file, with a control prompt you run in a fresh session.
+- **Audit.** Find contradictions, missing commands or paths, and rules that belong in one project.
+- **Restructure.** Review a draft and a table explaining what changed and why.
+- **Start from scratch.** Ask "Help me write my first global AGENTS.md." Only two [questions](skill/global-agents-md/references/interview.md) are required. How should the agent report results? What can it decide on its own?
+- **Add a rule.** Ask "My agent keeps running the wrong build command. Should that go in my global instructions?" The skill checks for duplicates and suggests where the rule belongs.
+- **Check what loads.** Ask "Are Claude Code and Codex both reading my global instructions?" You get a prompt to run in a fresh session. Look for an exact quote from your file.
 
-It writes a draft first and changes your live file only after you say yes.
+## FAQ
 
-## When to use it
+### Why use this alongside `/doctor prompt-audit`?
 
-Your global file has grown past what you can read in a minute, an agent keeps making the same mistake, you are adding a second harness, or you switched models and want to know which lines still matter.
+Claude Code's audit focuses on how Claude models interpret your setup.
+This skill helps you share one file across agents and offers [13 optional rules](skill/global-agents-md/references/rules.md).
+
+### What can my agent change?
+
+Your agent can save a draft on its own.
+The skill tells it to [ask before editing your active file](#what-it-touches), even for a single rule.
+
+### What happens to rules that move?
+
+The report tells you where each rule belongs.
+You move project rules yourself.
+
+You can keep coding rules in your global file.
+If you'd prefer to load them only for coding tasks, ask for a separate file.
 
 ## What it touches
 
-The skill is instructions only: it has no scripts and makes no network call. So what follows is what it tells your agent to do, not something it can enforce.
-
-Without asking, your agent:
-
-- reads your instruction files, the files they import and the harness folders in your home directory (`~/.claude`, `~/.codex`, `~/.gemini`, `~/.grok`)
-- in a restructure or an audit, checks whether the commands and paths your file names exist on this machine; it runs none of them, and the check opens no file and connects to no other machine
-- writes a draft beside the source, and a second draft when you ask for a rules file that is read only for one kind of work
-- starts one subagent of your harness and gives it the draft text to shorten, so the text goes where the rest of your session goes
-
-Only after your yes, it:
-
-- replaces the live file or creates it (the previous version is kept)
-- adds a single rule to it
-- wires a harness to the file with a symlink, an import line or a copy
-
-It writes nothing into harness settings.
+- **Audit.** Reads your instructions and imports. Checks local paths and commands without running them.
+- **Drafts.** Your agent can save a draft and share it with a subagent. To opt out, say "Don't use a subagent."
+- **Live files.** The skill tells your agent to ask before editing or linking your instructions. It can't enforce approval.
 
 ## What it will not do
 
-- Edit a project's or repository's instruction file.
-- Build the hooks, permission rules, settings or skills it suggests. It names where a rule belongs and leaves building it to you.
-- Write a personal profile. A biography is not a rule, so it is marked for a separate file that you load on request.
+- Edit a project's instructions or change your agent's settings.
+- Build the hooks, permission rules or skills it recommends. The report tells you where each rule belongs.
+- Write a personal profile. It flags biographical details for a separate file you can load when needed.
 
 ## Docs
 
-- [Evidence behind the skill](docs/research.md): the papers, vendor docs and model opinions the skill is built from, each labelled by how well it is supported.
-- [Example finished file](skill/global-agents-md/references/example.md): one complete global file with invented rules.
-- [Harness paths, limits and wiring](skill/global-agents-md/references/harnesses.md): where each of four harnesses reads the file, its import syntax and size limit, and the load check. Each fact carries the date it was checked, and harnesses change these between releases.
-- [Rules worth offering](skill/global-agents-md/references/rules.md): thirteen optional rules, each with the mistake it prevents and how well it is backed.
-- [Test scenarios](tests/scenarios.md) and results for [0.2.0](tests/results/0.2.0.md) and [0.1.0](tests/results/0.1.0.md): fourteen behaviour scenarios, the no-skill baseline, and every recorded round with the harness and model that ran it.
+- [Sample input](tests/fixture/AGENTS.md), [first draft](tests/results/0.2.1-files/global.md) and [revised file](tests/results/0.2.1-files/revised/global.md) after follow-up questions
+- [Example global file](skill/global-agents-md/references/example.md) with fictional rules
+- [Setup guide](skill/global-agents-md/references/harnesses.md) with file locations, size limits and a check for each agent
+- [Optional rules](skill/global-agents-md/references/rules.md) with the mistake each prevents and the evidence behind it
+- [Research](docs/research.md) with sources and the strength of the evidence for each claim
+- [Test scenarios](tests/scenarios.md) and results for [0.2.1](tests/results/0.2.1.md), [0.2.0](tests/results/0.2.0.md) and [0.1.0](tests/results/0.1.0.md)
+- [A cleanup with and without the skill](tests/results/0.1.0.md#baseline-t-01-without-the-skill)
 
 ## Contributing
 
-Maintained by one person, best effort, with no promise of a response time. Built with AI coding agents under my direction. Pull requests for bug fixes are welcome. Open an issue first for anything larger.
+I maintain this project with help from AI coding agents and can't promise a response time.
+Send a pull request for a bug fix or open an issue first for larger changes.
 
-To report a bug, open an issue with the request you gave, the harness and model, and what the skill did. Remove private lines from any instruction file you paste.
+For bug reports, include your prompt, agent, model and what happened, with private details removed.
 
 ## Security and privacy
 
-The skill holds no code and makes no network call. What your agent sends, the draft text included, goes wherever your harness sends its prompts. Report a security issue privately through "Report a vulnerability" on this repository's Security tab.
+The skill makes no network calls of its own.
+Your agent settings determine where prompts and drafts go.
+For security issues, use **Report a vulnerability** on the repository's Security tab.
 
-## Licence
+## License
 
-MIT, see [LICENSE](LICENSE).
+[MIT](LICENSE)
